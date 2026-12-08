@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-08T23:41:35.312Z",
+  "newCount": 11,
+  "windowCount": 11,
+  "windowHours": 48,
+  "top": [
+    {
+      "company": "NTT DATA Business Solutions",
+      "title": "ABAP CRM Technical Consultant - Remote Opportunity",
+      "score": 99,
+      "location": "Hyderabad, Telangana, India"
+    },
+    {
+      "company": "ASSA ABLOY Group",
+      "title": "SAP ABAP Developer",
+      "score": 99,
+      "location": "Chennai, Tamil Nadu, India"
+    },
+    {
+      "company": "Solventum",
+      "title": "SAP BASIS Analyst/ Sr Analyst",
+      "score": 97,
+      "location": "Bengaluru, Karnataka, India"
+    },
+    {
+      "company": "Neev",
+      "title": "SAP CAR UDF- Immediate Joiners",
+      "score": 97,
+      "location": "Chennai, Tamil Nadu, India"
+    },
+    {
+      "company": "IBM",
+      "title": "Application Developer-SAP Enterprise Integration",
+      "score": 96,
+      "location": "Coimbatore, Tamil Nadu, India"
+    }
+  ]
+}
