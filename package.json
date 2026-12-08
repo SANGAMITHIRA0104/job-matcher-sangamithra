@@ -1,20 +1,20 @@
 {
-    "name":  "sap-support-job-matcher",
-    "version":  "1.0.0",
-    "private":  true,
-    "description":  "Daily SAP support job fetch, resume match scoring, Excel update and Telegram delivery",
-    "main":  "index.js",
-    "scripts":  {
-                    "start":  "node index.js",
-                    "dry":  "node index.js --dry-run",
-                    "test":  "node index.js --dry-run --max-details=8",
-                    "telegram":  "node telegram.js"
-                },
-    "dependencies":  {
-                         "exceljs":  "^4.4.0",
-                         "nodemailer":  "^10.6.3"
-                     },
-    "engines":  {
-                    "node":  "\u003e=20"
-                }
+  "name": "sap-support-job-matcher",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daily SAP support job fetch, resume match scoring, Excel update and Telegram delivery",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dry": "node index.js --dry-run",
+    "test": "node index.js --dry-run --max-details=8",
+    "telegram": "node telegram.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "nodemailer": "^10.6.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }

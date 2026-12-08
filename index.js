@@ -45,6 +45,32 @@ const NOW = new Date();
 const PROFILE_SKILLS = new Set(profile.skills);
 const CANDIDATE_YEARS = Number(profile.yearsExperience) || 0;
 
+// Hard wall-clock budget for the whole fetch phase. GitHub Actions cancels a
+// job after its timeout, which loses all progress; stopping early lets the run
+// still write the Excel, save seen IDs and send Telegram.
+const RUN_BUDGET_MINUTES = Math.max(
+  1,
+  Number(process.env.RUN_BUDGET_MINUTES || config.runBudgetMinutes || 20),
+);
+const RUN_DEADLINE = NOW.getTime() + RUN_BUDGET_MINUTES * 60000;
+let budgetWarned = false;
+
+function timeLeftMs() {
+  return Math.max(0, RUN_DEADLINE - Date.now());
+}
+
+function outOfTime(stage) {
+  if (Date.now() < RUN_DEADLINE) return false;
+  if (!budgetWarned) {
+    budgetWarned = true;
+    log(
+      `Run budget (${RUN_BUDGET_MINUTES} min) reached${stage ? ` during ${stage}` : ''}; ` +
+        'stopping new work so the run can finish and save state.',
+    );
+  }
+  return true;
+}
+
 // Accept both the old string form and the new list form.
 const PREFERRED_LOCATIONS = (
   Array.isArray(profile.preferredLocation)
@@ -178,6 +204,7 @@ const USER_AGENTS = [
 
 async function fetchText(url, { tries = 3, referer = 'https://www.linkedin.com/jobs/' } = {}) {
   for (let attempt = 0; attempt < tries; attempt++) {
+    if (outOfTime('LinkedIn requests')) return null;
     try {
       const response = await fetch(url, {
         headers: {
@@ -186,7 +213,7 @@ async function fetchText(url, { tries = 3, referer = 'https://www.linkedin.com/j
           accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
           referer,
         },
-        signal: AbortSignal.timeout(30000),
+        signal: AbortSignal.timeout(Math.max(4000, Math.min(15000, timeLeftMs()))),
       });
 
       if (response.status === 429 || response.status === 999 || response.status >= 500) {
@@ -212,6 +239,7 @@ async function fetchText(url, { tries = 3, referer = 'https://www.linkedin.com/j
 
 async function fetchJson(url, { tries = 3, referer = '' } = {}) {
   for (let attempt = 0; attempt < tries; attempt++) {
+    if (outOfTime('JSON requests')) return null;
     try {
       const headers = {
         accept: 'application/json',
@@ -221,7 +249,7 @@ async function fetchJson(url, { tries = 3, referer = '' } = {}) {
 
       const response = await fetch(url, {
         headers,
-        signal: AbortSignal.timeout(30000),
+        signal: AbortSignal.timeout(Math.max(4000, Math.min(15000, timeLeftMs()))),
       });
 
       if (response.status === 429 || response.status >= 500) {
@@ -252,7 +280,13 @@ async function fetchJson(url, { tries = 3, referer = '' } = {}) {
 const ROLE_RE =
   /(\bsap\b|\babap\b|\bc4c\b|business\s+by\s*design|\bbyd\b|cloud\s+for\s+customer|\berp\b|production\s+support|application\s+support|incident\s+management|servicenow|service\s+now|packaged\s+application)/i;
 const TITLE_EXCLUDE =
-  /(intern|trainee|architect|principal|director|manager|salesforce|\bsales\b|java|python|\.net|c#|c\+\+|golang|devops|\bsre\b|\bqa\b|test\s+engineer|technician|firmware|embedded|data\s+engineer|machine\s+learning|\bai\b|\bml\b)/i;
+  /(intern|trainee|architect|principal|director|manager|salesforce|\bsales\b|java|python|\.net|c#|c\+\+|golang|devops|\bsre\b|\bqa\b|test\s+engineer|technician|firmware|embedded|data\s+engineer|machine\s+learning|\bai\b|\bml\b|vice\s*president|\bvp\b|\bavp\b)/i;
+
+// A job must mention at least one real SAP skill. Generic words such as
+// "application support" or "incident management" alone must not pass, otherwise
+// non-SAP support roles score 100 and fill the Excel.
+const CORE_RE =
+  /(\bsap\b|\babap\b|\bc4c\b|business\s+by\s*design|\bbyd\b|cloud\s+for\s+customer)/i;
 
 function parseCards(html, { remote = false } = {}) {
   const cards = [];
@@ -303,6 +337,7 @@ async function searchAll() {
   outer: for (const role of config.roles) {
     for (const query of queries) {
       for (let page = 0; page < pagesPerQuery; page++) {
+        if (outOfTime('LinkedIn search')) break outer;
         // The guest endpoint returns 10 cards per request and is far less
         // aggressively throttled than the public /jobs/search HTML page.
         const url =
@@ -385,6 +420,104 @@ function extractJobPosting(html) {
   return null;
 }
 
+function parseRelativeDate(text) {
+  const value = String(text || '').toLowerCase();
+  const match = value.match(/(\d+)\s*(minute|hour|day|week|month)s?\s+ago/);
+  if (!match) return '';
+  const units = {
+    minute: 60000,
+    hour: 3600000,
+    day: 86400000,
+    week: 604800000,
+    month: 2592000000,
+  };
+  return new Date(NOW.getTime() - Number(match[1]) * units[match[2]]).toISOString();
+}
+
+function htmlText(value) {
+  return clean(String(value || '').replace(/<[^>]+>/g, ' '));
+}
+
+// LinkedIn returns HTTP 999 for /jobs/view pages, but the guest jobPosting API
+// still serves the full detail markup. Parse the top card plus description.
+function parseLinkedInGuestDetail(html, card, id) {
+  const pick = (re) => {
+    const match = html.match(re);
+    return match ? htmlText(match[1]) : '';
+  };
+
+  const title =
+    pick(/<h1[^>]*class=["'][^"']*top-?card[^"']*["'][^>]*>([\s\S]*?)<\/h1>/i) ||
+    pick(/<h2[^>]*class=["'][^"']*top-?card[^"']*["'][^>]*>([\s\S]*?)<\/h2>/i) ||
+    pick(/<h1[^>]*>([\s\S]*?)<\/h1>/i) ||
+    card.title;
+  const company =
+    pick(/class=["'][^"']*topcard__org-name-link[^"']*["'][^>]*>([\s\S]*?)<\/a>/i) ||
+    card.company;
+  const location =
+    pick(/class=["'][^"']*topcard__flavor--bullet[^"']*["'][^>]*>([\s\S]*?)<\/span>/i) ||
+    pick(/class=["'][^"']*topcard__flavor[^"']*["'][^>]*>([\s\S]*?)<\/span>/i) ||
+    card.location;
+  const postedText =
+    pick(/class=["'][^"']*posted-time-ago__text[^"']*["'][^>]*>([\s\S]*?)<\/span>/i) ||
+    card.postedText;
+
+  const descriptionMatch = html.match(
+    /<div[^>]*class=["'][^"']*(?:description__text|show-more-less-html__markup)[^"']*["'][^>]*>([\s\S]*?)<\/div>/i,
+  );
+  const description = stripHtml(descriptionMatch ? descriptionMatch[1] : '');
+
+  const criteria = {};
+  const criteriaRe =
+    /description__job-criteria-subheader[^>]*>([\s\S]*?)<\/h3>[\s\S]*?description__job-criteria-text[^>]*>([\s\S]*?)<\/span>/gi;
+  for (const match of html.matchAll(criteriaRe)) {
+    criteria[htmlText(match[1]).toLowerCase()] = htmlText(match[2]);
+  }
+
+  let apply = 'Unknown';
+  if (/apply-link-offsite/i.test(html)) apply = 'No';
+  else if (/apply-link-onsite|easy\s*apply/i.test(html)) apply = 'Yes';
+
+  const salaryMatch = html.match(
+    /class=["'][^"']*compensation__salary[^"']*["'][^>]*>([\s\S]*?)<\/span>/i,
+  );
+
+  return {
+    ...card,
+    id,
+    title: title || card.title,
+    company: company || card.company,
+    companyLinkedIn: '',
+    description,
+    datePosted: card.postedDate || parseRelativeDate(postedText),
+    postedText,
+    validThrough: '',
+    employmentType: criteria['employment type'] || '',
+    experienceMonths: null,
+    salary: null,
+    cardSalary: salaryMatch ? htmlText(salaryMatch[1]) : card.cardSalary,
+    jobLocation: location || card.location,
+    apply,
+    source: card.source || 'LinkedIn',
+  };
+}
+
+async function fetchLinkedInDetail(card) {
+  const fromLink = String(card.link || '').match(/\/jobs\/view\/(?:[^/?#]+-)?(\d{6,})/);
+  const fromId = String(card.id || '').match(/^(\d{6,})$/);
+  const id = (fromLink && fromLink[1]) || (fromId && fromId[1]);
+  if (!id) return null;
+
+  const html = await fetchText(
+    `https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/${id}`,
+    { tries: 2, referer: 'https://www.linkedin.com/jobs/' },
+  );
+  if (!html) return null;
+
+  const detail = parseLinkedInGuestDetail(html, card, id);
+  return detail && detail.description ? detail : null;
+}
+
 async function fetchGreenhouseDetail(card) {
   const match = card.link.match(/greenhouse\.io\/([^/]+)\/jobs\/(\d+)/i);
   if (!match) return null;
@@ -392,6 +525,7 @@ async function fetchGreenhouseDetail(card) {
   const [, board, jobId] = match;
   const data = await fetchJson(
     `https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(board)}/jobs/${encodeURIComponent(jobId)}?questions=false`,
+    { tries: 2 },
   );
   if (!data || !data.title) return null;
 
@@ -414,12 +548,27 @@ async function fetchGreenhouseDetail(card) {
 }
 
 async function fetchDetail(card) {
+  if (outOfTime('job detail fetch')) return null;
   if (/greenhouse\.io\/[^/]+\/jobs\/\d+/i.test(card.link)) {
     const greenhouse = await fetchGreenhouseDetail(card);
     if (greenhouse) return greenhouse;
   }
 
-  const html = await fetchText(card.link);
+  // LinkedIn /jobs/view pages return HTTP 999. The guest API serves the same
+  // detail (title, company, location, description) and is far less blocked.
+  if (
+    /linkedin\.com\/jobs\//i.test(card.link || '') ||
+    /^\d{6,}$/.test(String(card.id || ''))
+  ) {
+    const linkedin = await fetchLinkedInDetail(card);
+    if (linkedin) return linkedin;
+    log(`LinkedIn detail unavailable: ${card.company} - ${card.title}`);
+    // /jobs/view returns HTTP 999 for guest requests, so trying it only wastes
+    // the time budget.
+    return null;
+  }
+
+  const html = await fetchText(card.link, { tries: 2 });
   if (!html) return null;
 
   const posting = extractJobPosting(html);
@@ -509,13 +658,26 @@ const SKILLS = [
 
 function requiredYears(job) {
   if (job.experienceMonths) return Number(job.experienceMonths) / 12;
-  const text = job.cardExperience || job.description || '';
+  const text = String(job.cardExperience || job.description || '').replace(/\s+/g, ' ');
 
-  let match = text.match(/(\d+)\s*(?:-|to)\s*(\d+)\s*(?:\+)?\s*(?:years|yrs|year)/i);
-  if (match) return Number(match[1]);
+  // Prefer numbers tied to "experience". A bare "10 years" is often the age of
+  // the company or a product, not the candidate requirement.
+  const patterns = [
+    /(?:experience|exp)\s*(?:of|:)?\s*(\d+(?:\.\d+)?)\s*(?:-|to)\s*(\d+(?:\.\d+)?)\s*\+?\s*(?:years|yrs)/i,
+    /(\d+(?:\.\d+)?)\s*(?:-|to)\s*(\d+(?:\.\d+)?)\s*\+?\s*(?:years|yrs)\s*(?:of\s+)?(?:relevant\s+|professional\s+|total\s+|hands[-\s]?on\s+)?(?:experience|exp)/i,
+    /(?:minimum|min|at\s+least)\s*(?:of\s+)?(\d+(?:\.\d+)?)\s*\+?\s*(?:years|yrs)/i,
+    /(?:experience|exp)\s*(?:of|:)?\s*(\d+(?:\.\d+)?)\s*\+?\s*(?:years|yrs)/i,
+    /(\d+(?:\.\d+)?)\s*\+?\s*(?:years|yrs)\s*(?:of\s+)?(?:relevant\s+|professional\s+|total\s+|hands[-\s]?on\s+)?(?:experience|exp)/i,
+    /(\d+(?:\.\d+)?)\s*\+?\s*(?:years|yrs)/i,
+  ];
 
-  match = text.match(/(\d+)\s*\+?\s*(?:years|yrs)/i);
-  if (match) return Number(match[1]);
+  for (const pattern of patterns) {
+    const match = text.match(pattern);
+    if (!match) continue;
+    const years = Number(match[1]);
+    if (!Number.isFinite(years) || years > 30) continue;
+    return years;
+  }
 
   return null;
 }
@@ -675,13 +837,19 @@ function scoreJob(job) {
     (sum, skill) => sum + (PROFILE_SKILLS.has(skill.name) ? skill.weight : 0),
     0,
   );
+  // Full credit when every detected skill is on the resume. Previously a job
+  // with many unrelated technologies could score low even when all of its SAP
+  // skills matched.
   const skillScore = totalWeight ? (matchedWeight / totalWeight) * 100 : 50;
 
   const years = requiredYears(job);
   let experienceScore;
+  const gap = years == null ? 0 : years - CANDIDATE_YEARS;
   if (years == null) experienceScore = 70;
-  else if (years <= CANDIDATE_YEARS) experienceScore = 100;
-  else experienceScore = Math.max(20, 100 - (years - CANDIDATE_YEARS) * 18);
+  else if (gap <= 0) experienceScore = 100;
+  else if (gap <= 1) experienceScore = 95;
+  else if (gap <= 2) experienceScore = 80;
+  else experienceScore = Math.max(10, 80 - (gap - 2) * 20);
 
   const locationPct = locationScore(job);
   const educationScore = 100;
@@ -1143,6 +1311,7 @@ async function mapPool(items, worker, limit) {
 
   async function run() {
     while (index < items.length) {
+      if (outOfTime('job detail fetch')) break;
       const current = index++;
       results[current] = await worker(items[current], current);
     }
@@ -1223,6 +1392,8 @@ async function runApifyActor(actorId, input) {
     return [];
   }
 
+  if (outOfTime(`Apify actor ${actorId}`)) return [];
+
   // The API expects `username~actor-name`; the Store uses `username/actor-name`.
   const actorPath = actorId.includes('~') ? actorId : actorId.replace('/', '~');
   const maxCharge = Number(config.apify && config.apify.maxChargeUsdPerRun) || 1.5;
@@ -1235,7 +1406,10 @@ async function runApifyActor(actorId, input) {
   const datasetId = run.defaultDatasetId;
   log(`Apify ${actorId} started (run ${runId})`);
 
-  const timeoutMs = Number(config.apify && config.apify.timeoutMs) || 900000;
+  const timeoutMs = Math.min(
+    Number(config.apify && config.apify.timeoutMs) || 300000,
+    Math.max(45000, timeLeftMs()),
+  );
   const pollMs = Number(config.apify && config.apify.pollMs) || 5000;
   const deadline = Date.now() + timeoutMs;
   let status = run.status;
@@ -1523,15 +1697,17 @@ async function main() {
     details = (await searchLinkedInApify(seen)).concat(await searchWebApify(seen));
   } else {
     details = await searchLinkedIn(seen);
-    if (apifyReady) {
+    if (apifyReady && !outOfTime('Apify sources')) {
       // Always add Apify results. Direct LinkedIn is often throttled after a
       // handful of pages, so relying on it alone produces very few rows.
       log(
         `Direct LinkedIn returned ${details.length} job(s); adding Apify LinkedIn + web search`,
       );
       details = details.concat(await searchLinkedInApify(seen));
-      details = details.concat(await searchWebApify(seen));
-    } else {
+      if (!outOfTime('Apify web search')) {
+        details = details.concat(await searchWebApify(seen));
+      }
+    } else if (!apifyReady) {
       log('APIFY_TOKEN is not set; using direct LinkedIn only (expect very few rows)');
     }
   }
@@ -1549,6 +1725,11 @@ async function main() {
 
     if (!ROLE_RE.test(job.title) || TITLE_EXCLUDE.test(job.title)) {
       log(`Skip off-role title: ${job.company} - ${job.title}`);
+      continue;
+    }
+
+    if (!CORE_RE.test(`${job.title} ${job.description}`)) {
+      log(`Skip no SAP skill: ${job.company} - ${job.title}`);
       continue;
     }
 
@@ -1577,8 +1758,15 @@ async function main() {
     }
 
     const years = requiredYears(job);
+    const tolerance = Number(config.experienceToleranceYears) || 2;
     if (years != null && years > config.maxExperienceYears) {
       log(`Skip ${years}+ years: ${job.company} - ${job.title}`);
+      continue;
+    }
+    if (years != null && years > CANDIDATE_YEARS + tolerance) {
+      log(
+        `Skip experience ${years} yrs (candidate ${CANDIDATE_YEARS}): ${job.company} - ${job.title}`,
+      );
       continue;
     }
 

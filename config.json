@@ -1,81 +1,86 @@
 {
-    "source":  "both",
-    "apify":  {
-                  "token":  "",
-                  "linkedinActor":  "cheap_scraper/linkedin-job-scraper",
-                  "googleActor":  "apify/google-search-scraper",
-                  "maxItems":  80,
-                  "maxChargeUsdPerRun":  1.5,
-                  "timeoutMs":  900000,
-                  "pollMs":  5000,
-                  "webMaxPagesPerQuery":  2,
-                  "minDirectJobsBeforeApify":  5,
-                  "webQueries":  [
-                                     "site:linkedin.com/jobs/view \"SAP Technical Support Engineer\" Chennai",
-                                     "site:linkedin.com/jobs/view \"SAP Application Support\" Bangalore",
-                                     "site:linkedin.com/jobs/view \"SAP C4C\" Coimbatore",
-                                     "site:linkedin.com/jobs/view \"SAP Business ByDesign\" Chennai",
-                                     "site:linkedin.com/jobs/view \"SAP ABAP Support\" Bangalore",
-                                     "site:linkedin.com/jobs/view \"SAP Production Support\" Coimbatore",
-                                     "site:linkedin.com/jobs/view \"SAP Support Engineer\" Madurai",
-                                     "site:linkedin.com/jobs/view \"SAP Consultant\" Chennai",
-                                     "site:greenhouse.io \"SAP Support\" Chennai",
-                                     "site:greenhouse.io \"SAP ABAP\" Bangalore",
-                                     "site:jobs.lever.co \"SAP Support\" Chennai",
-                                     "site:jobs.lever.co \"SAP\" Bangalore",
-                                     "site:ashbyhq.com \"SAP\" India Chennai",
-                                     "site:linkedin.com/jobs/view \"SAP Support Engineer\" remote India",
-                                     "site:linkedin.com/jobs/view \"SAP Application Support\" remote India",
-                                     "\"SAP Technical Support Engineer\" Chennai job -site:indeed.com -site:naukri.com -site:linkedin.com",
-                                     "\"SAP Application Support\" Bangalore job -site:indeed.com -site:naukri.com",
-                                     "\"SAP C4C\" Coimbatore job -site:indeed.com -site:naukri.com"
-                                 ]
-              },
-    "maxDetailsPerRun":  80,
-    "linkedinPagesPerQuery":  2,
-    "remoteSearch":  true,
-    "remoteLocation":  "India",
-    "roles":  [
-                  "SAP Technical Support Engineer",
-                  "SAP Application Support Engineer",
-                  "SAP C4C Support Engineer",
-                  "SAP Business ByDesign Support",
-                  "SAP ABAP Support Engineer",
-                  "SAP Production Support Engineer",
-                  "Application Support Analyst"
-              ],
-    "locations":  [
-                      "Tamil Nadu, India",
-                      "Bengaluru, Karnataka, India"
-                  ],
-    "postedWithinHours":  48,
-    "maxExperienceYears":  5,
-    "minMatchScore":  50,
-    "concurrency":  1,
-    "requestDelayMs":  1200,
-    "searchDelayMs":  1000,
-    "output":  {
-                   "xlsx":  "data/jobs.xlsx",
-                   "csv":  "data/jobs.csv",
-                   "seen":  "data/seen.json",
-                   "logs":  "data/logs"
-               },
-    "weights":  {
-                    "skills":  0.7,
-                    "experience":  0.15,
-                    "location":  0.1,
-                    "education":  0.05
-                },
-    "email":  {
-                  "enabled":  false,
-                  "to":  "",
-                  "from":  "",
-                  "host":  "smtp.gmail.com",
-                  "port":  465,
-                  "subjectPrefix":  "Daily SAP Support Job Matches"
-              },
-    "telegram":  {
-                     "botToken":  "",
-                     "chatId":  ""
-                 }
+  "source": "both",
+  "runBudgetMinutes": 20,
+  "apify": {
+    "token": "",
+    "linkedinActor": "cheap_scraper/linkedin-job-scraper",
+    "googleActor": "apify/google-search-scraper",
+    "maxItems": 40,
+    "maxChargeUsdPerRun": 1.5,
+    "timeoutMs": 300000,
+    "pollMs": 5000,
+    "webMaxPagesPerQuery": 1,
+    "minDirectJobsBeforeApify": 5,
+    "webQueries": [
+      "site:linkedin.com/jobs/view \"SAP Technical Support Engineer\" Chennai",
+      "site:linkedin.com/jobs/view \"SAP Application Support\" Bangalore",
+      "site:linkedin.com/jobs/view \"SAP C4C\" Coimbatore",
+      "site:linkedin.com/jobs/view \"SAP Business ByDesign\" Chennai",
+      "site:linkedin.com/jobs/view \"SAP ABAP Support\" Bangalore",
+      "site:linkedin.com/jobs/view \"SAP Production Support\" Coimbatore",
+      "site:linkedin.com/jobs/view \"SAP Support Engineer\" Madurai",
+      "site:linkedin.com/jobs/view \"SAP Consultant\" Chennai",
+      "site:greenhouse.io \"SAP Support\" Chennai",
+      "site:greenhouse.io \"SAP ABAP\" Bangalore",
+      "site:jobs.lever.co \"SAP Support\" Chennai",
+      "site:jobs.lever.co \"SAP\" Bangalore",
+      "site:ashbyhq.com \"SAP\" India Chennai",
+      "site:linkedin.com/jobs/view \"SAP Support Engineer\" remote India",
+      "site:linkedin.com/jobs/view \"SAP Application Support\" remote India",
+      "\"SAP Technical Support Engineer\" Chennai job -site:indeed.com -site:naukri.com -site:linkedin.com",
+      "\"SAP Application Support\" Bangalore job -site:indeed.com -site:naukri.com",
+      "\"SAP C4C\" Coimbatore job -site:indeed.com -site:naukri.com"
+    ]
+  },
+  "maxDetailsPerRun": 40,
+  "linkedinPagesPerQuery": 1,
+  "remoteSearch": true,
+  "remoteLocation": "India",
+  "roles": [
+    "SAP Technical Support Engineer",
+    "SAP Application Support Engineer",
+    "SAP C4C Support Engineer",
+    "SAP Business ByDesign Support",
+    "SAP ABAP Support Engineer",
+    "SAP Production Support Engineer",
+    "Application Support Analyst"
+  ],
+  "locations": [
+    "Chennai, Tamil Nadu, India",
+    "Coimbatore, Tamil Nadu, India",
+    "Madurai, Tamil Nadu, India",
+    "Tamil Nadu, India",
+    "Bengaluru, Karnataka, India"
+  ],
+  "postedWithinHours": 48,
+  "maxExperienceYears": 5,
+  "experienceToleranceYears": 2,
+  "minMatchScore": 50,
+  "concurrency": 1,
+  "requestDelayMs": 1200,
+  "searchDelayMs": 1000,
+  "output": {
+    "xlsx": "data/jobs.xlsx",
+    "csv": "data/jobs.csv",
+    "seen": "data/seen.json",
+    "logs": "data/logs"
+  },
+  "weights": {
+    "skills": 0.7,
+    "experience": 0.15,
+    "location": 0.1,
+    "education": 0.05
+  },
+  "email": {
+    "enabled": false,
+    "to": "",
+    "from": "",
+    "host": "smtp.gmail.com",
+    "port": 465,
+    "subjectPrefix": "Daily SAP Support Job Matches"
+  },
+  "telegram": {
+    "botToken": "",
+    "chatId": ""
+  }
 }

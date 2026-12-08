@@ -15,21 +15,40 @@ concurrency:
 
 jobs:
   match:
-    # Default: GitHub-hosted Ubuntu runner. Fetches LinkedIn's public guest API
-    # directly and discovers more postings through an Apify Google web search.
-    # If direct LinkedIn is rate-limited, the Apify LinkedIn scraper takes over.
-    # Set RUNNER_LABELS to a self-hosted runner if you prefer your home IP.
-    runs-on: ${{ fromJSON(vars.RUNNER_LABELS || '["ubuntu-latest"]') }}
-    timeout-minutes: 45
+    # GitHub's cron is always UTC: 12:30 UTC = 18:00 IST.
+    # Do not change this to 18:30 - that would run at midnight IST.
+    #
+    # Runs on GitHub-hosted Ubuntu so the 6 PM run starts immediately instead
+    # of waiting for an offline self-hosted PC (which is what makes a 6 PM
+    # schedule appear in the morning). If LinkedIn throttles the cloud IP, the
+    # Apify sources cover it. To use a self-hosted runner instead, replace
+    # `ubuntu-latest` with ["self-hosted","Windows","X64"] and keep that PC on.
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TZ: Asia/Kolkata
 
     steps:
+      - name: Show scheduled time
+        shell: bash
+        run: |
+          echo "UTC now: $(date -u '+%Y-%m-%d %H:%M:%S')"
+          echo "IST now: $(date '+%Y-%m-%d %H:%M:%S')"
+          echo "Cron 30 12 * * * = 12:30 UTC = 18:00 IST"
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            hour=$(date +%H)
+            if [ "$hour" -lt 17 ] || [ "$hour" -ge 22 ]; then
+              echo "::warning::This scheduled run started outside 17:00-22:00 IST. It was queued late; check the runner availability."
+            fi
+          fi
+
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -55,6 +74,10 @@ jobs:
           exit $missing
 
       - name: Fetch, score and write Excel
+        # The script stops starting new work after RUN_BUDGET_MINUTES, then
+        # writes the Excel, seen IDs and summary. This step timeout is a
+        # backstop so a hung request can never consume the whole job.
+        timeout-minutes: 28
         env:
           # both = direct LinkedIn + Apify LinkedIn + Apify web search
           # linkedin = direct LinkedIn (Apify LinkedIn added when it returns < 5 jobs)
@@ -62,13 +85,16 @@ jobs:
           # apify = Apify LinkedIn scraper + Apify web search
           JOB_SOURCE: ${{ vars.JOB_SOURCE || 'both' }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          RUN_BUDGET_MINUTES: 20
         run: npm start
 
       - name: Persist job history and seen IDs
+        if: always()
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data
           git add -A data
           if git diff --staged --quiet; then
             echo "No state changes"
@@ -78,8 +104,8 @@ jobs:
           fi
 
       - name: Send Excel to Telegram
+        if: always()
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node telegram.js
-
