@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-08T23:41:35.312Z",
+  "date": "2026-12-10T03:28:11.226Z",
   "newCount": 11,
   "windowCount": 11,
   "windowHours": 48,
   "top": [
     {
-      "company": "NTT DATA Business Solutions",
-      "title": "ABAP CRM Technical Consultant - Remote Opportunity",
-      "score": 99,
-      "location": "Hyderabad, Telangana, India"
+      "company": "YASH Technologies",
+      "title": "Associate Consultant - SAP BW Job",
+      "score": 98,
+      "location": "Pune Division, Maharashtra, India"
     },
     {
-      "company": "ASSA ABLOY Group",
-      "title": "SAP ABAP Developer",
-      "score": 99,
-      "location": "Chennai, Tamil Nadu, India"
+      "company": "YASH Technologies Middle East",
+      "title": "Associate Consultant - SAP BW Job",
+      "score": 98,
+      "location": "Pune Division, Maharashtra, India"
     },
     {
-      "company": "Solventum",
-      "title": "SAP BASIS Analyst/ Sr Analyst",
-      "score": 97,
+      "company": "Welocity.ai",
+      "title": "SAP BO Reporting Consultant",
+      "score": 95,
       "location": "Bengaluru, Karnataka, India"
     },
     {
-      "company": "Neev",
-      "title": "SAP CAR UDF- Immediate Joiners",
-      "score": 97,
-      "location": "Chennai, Tamil Nadu, India"
+      "company": "ZF Group",
+      "title": "Engineer : SAP ERP and BW",
+      "score": 91,
+      "location": "Coimbatore, Tamil Nadu, India"
     },
     {
-      "company": "IBM",
-      "title": "Application Developer-SAP Enterprise Integration",
-      "score": 96,
-      "location": "Coimbatore, Tamil Nadu, India"
+      "company": "Bristlecone",
+      "title": "Consultant - SAP",
+      "score": 90,
+      "location": "Bengaluru, Karnataka, India"
     }
   ]
 }
