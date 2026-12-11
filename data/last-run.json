@@ -1,37 +1,37 @@
 {
-  "date": "2026-12-10T03:28:11.226Z",
-  "newCount": 11,
-  "windowCount": 11,
+  "date": "2026-12-11T06:03:00.350Z",
+  "newCount": 17,
+  "windowCount": 17,
   "windowHours": 48,
   "top": [
     {
-      "company": "YASH Technologies",
-      "title": "Associate Consultant - SAP BW Job",
-      "score": 98,
-      "location": "Pune Division, Maharashtra, India"
-    },
-    {
-      "company": "YASH Technologies Middle East",
-      "title": "Associate Consultant - SAP BW Job",
-      "score": 98,
-      "location": "Pune Division, Maharashtra, India"
-    },
-    {
-      "company": "Welocity.ai",
-      "title": "SAP BO Reporting Consultant",
-      "score": 95,
+      "company": "TechCarvings Consultancy | SAP Gold Partner",
+      "title": "SAP Functional Consultants",
+      "score": 100,
       "location": "Bengaluru, Karnataka, India"
     },
     {
-      "company": "ZF Group",
-      "title": "Engineer : SAP ERP and BW",
-      "score": 91,
+      "company": "IBM",
+      "title": "Package Consultant-SAP Ariba",
+      "score": 96,
       "location": "Coimbatore, Tamil Nadu, India"
     },
     {
-      "company": "Bristlecone",
-      "title": "Consultant - SAP",
-      "score": 90,
+      "company": "PwC Acceleration Center India",
+      "title": "SAP - ABAP - Senior Associate",
+      "score": 96,
+      "location": "Chennai, Tamil Nadu, India"
+    },
+    {
+      "company": "EY",
+      "title": "SAP BASIS-SENIOR",
+      "score": 93,
+      "location": "Coimbatore, Tamil Nadu, India"
+    },
+    {
+      "company": "NTT DATA Business Solutions",
+      "title": "SAP BASIS Consultant",
+      "score": 93,
       "location": "Bengaluru, Karnataka, India"
     }
   ]
