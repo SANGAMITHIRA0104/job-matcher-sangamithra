@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-11T06:03:00.350Z",
-  "newCount": 17,
-  "windowCount": 17,
+  "date": "2026-12-12T06:00:21.606Z",
+  "newCount": 15,
+  "windowCount": 18,
   "windowHours": 48,
   "top": [
     {
-      "company": "TechCarvings Consultancy | SAP Gold Partner",
-      "title": "SAP Functional Consultants",
+      "company": "PwC Acceleration Center India",
+      "title": "SAP - SF - EC - Timetracking -Senior Associate - Bangalore",
       "score": 100,
-      "location": "Bengaluru, Karnataka, India"
+      "location": "Bengaluru East, Karnataka, India"
+    },
+    {
+      "company": "PwC Acceleration Center India",
+      "title": "SAP -SD - Senior Associate",
+      "score": 99,
+      "location": "Andhra Pradesh, India"
     },
     {
       "company": "IBM",
-      "title": "Package Consultant-SAP Ariba",
+      "title": "Package Consultant-SAP HANA CFIN",
+      "score": 96,
+      "location": "Coimbatore, Tamil Nadu, India"
+    },
+    {
+      "company": "IBM",
+      "title": "Package Consultant-SAP HANA SCM MM",
       "score": 96,
       "location": "Coimbatore, Tamil Nadu, India"
     },
     {
       "company": "PwC Acceleration Center India",
-      "title": "SAP - ABAP - Senior Associate",
+      "title": "SAP - ABAP - Associate 2",
       "score": 96,
-      "location": "Chennai, Tamil Nadu, India"
-    },
-    {
-      "company": "EY",
-      "title": "SAP BASIS-SENIOR",
-      "score": 93,
-      "location": "Coimbatore, Tamil Nadu, India"
-    },
-    {
-      "company": "NTT DATA Business Solutions",
-      "title": "SAP BASIS Consultant",
-      "score": 93,
-      "location": "Bengaluru, Karnataka, India"
+      "location": "Kolkata, West Bengal, India"
     }
   ]
 }
