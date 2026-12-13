@@ -1,21 +1,9 @@
 {
-  "date": "2026-12-12T06:00:21.606Z",
-  "newCount": 15,
-  "windowCount": 18,
+  "date": "2026-12-13T04:47:37.320Z",
+  "newCount": 11,
+  "windowCount": 11,
   "windowHours": 48,
   "top": [
-    {
-      "company": "PwC Acceleration Center India",
-      "title": "SAP - SF - EC - Timetracking -Senior Associate - Bangalore",
-      "score": 100,
-      "location": "Bengaluru East, Karnataka, India"
-    },
-    {
-      "company": "PwC Acceleration Center India",
-      "title": "SAP -SD - Senior Associate",
-      "score": 99,
-      "location": "Andhra Pradesh, India"
-    },
     {
       "company": "IBM",
       "title": "Package Consultant-SAP HANA CFIN",
@@ -23,16 +11,28 @@
       "location": "Coimbatore, Tamil Nadu, India"
     },
     {
-      "company": "IBM",
-      "title": "Package Consultant-SAP HANA SCM MM",
-      "score": 96,
+      "company": "Deloitte",
+      "title": "SAP ABAP Consultant",
+      "score": 95,
+      "location": "Chennai, Tamil Nadu, India"
+    },
+    {
+      "company": "Deloitte",
+      "title": "SAP ABAP+ PLM – Consultant, Technical Transformation",
+      "score": 95,
+      "location": "Bengaluru, Karnataka, India"
+    },
+    {
+      "company": "Umanist NA",
+      "title": "SAP HCM Technical Consultant",
+      "score": 93,
       "location": "Coimbatore, Tamil Nadu, India"
     },
     {
-      "company": "PwC Acceleration Center India",
-      "title": "SAP - ABAP - Associate 2",
-      "score": 96,
-      "location": "Kolkata, West Bengal, India"
+      "company": "Deloitte",
+      "title": "SAP BRIM CM Consultant",
+      "score": 92,
+      "location": "Chennai, Tamil Nadu, India"
     }
   ]
 }
