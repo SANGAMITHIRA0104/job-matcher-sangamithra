@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-13T04:47:37.320Z",
-  "newCount": 11,
-  "windowCount": 11,
+  "date": "2026-12-14T03:55:35.857Z",
+  "newCount": 6,
+  "windowCount": 6,
   "windowHours": 48,
   "top": [
     {
-      "company": "IBM",
-      "title": "Package Consultant-SAP HANA CFIN",
-      "score": 96,
-      "location": "Coimbatore, Tamil Nadu, India"
+      "company": "PwC Acceleration Center India",
+      "title": "SAP - SF -EC - LMS - Senior Associate - Bangalore",
+      "score": 100,
+      "location": "Bengaluru East, Karnataka, India"
     },
     {
-      "company": "Deloitte",
-      "title": "SAP ABAP Consultant",
-      "score": 95,
-      "location": "Chennai, Tamil Nadu, India"
+      "company": "Jobgether",
+      "title": "SAP ABAP HR Payroll Developer",
+      "score": 93,
+      "location": "India"
     },
     {
-      "company": "Deloitte",
-      "title": "SAP ABAP+ PLM – Consultant, Technical Transformation",
-      "score": 95,
+      "company": "Signify",
+      "title": "SAP S/4HANA PP/PPDS Functional Engineer",
+      "score": 89,
       "location": "Bengaluru, Karnataka, India"
     },
     {
-      "company": "Umanist NA",
-      "title": "SAP HCM Technical Consultant",
-      "score": 93,
-      "location": "Coimbatore, Tamil Nadu, India"
+      "company": "Zimmer Biomet",
+      "title": "Senior ABAP Development Analysts",
+      "score": 89,
+      "location": "Bengaluru, Karnataka, India"
     },
     {
       "company": "Deloitte",
-      "title": "SAP BRIM CM Consultant",
-      "score": 92,
-      "location": "Chennai, Tamil Nadu, India"
+      "title": "Sap Advanced Business Application Programming Consultant",
+      "score": 88,
+      "location": "Bengaluru, Karnataka, India"
     }
   ]
 }
