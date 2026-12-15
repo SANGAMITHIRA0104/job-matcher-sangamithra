@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-14T03:55:35.857Z",
-  "newCount": 6,
-  "windowCount": 6,
+  "date": "2026-12-15T10:14:38.672Z",
+  "newCount": 19,
+  "windowCount": 20,
   "windowHours": 48,
   "top": [
     {
       "company": "PwC Acceleration Center India",
-      "title": "SAP - SF -EC - LMS - Senior Associate - Bangalore",
-      "score": 100,
+      "title": "SAP - ABAP - Senior Associate",
+      "score": 96,
       "location": "Bengaluru East, Karnataka, India"
     },
     {
-      "company": "Jobgether",
-      "title": "SAP ABAP HR Payroll Developer",
-      "score": 93,
-      "location": "India"
+      "company": "Teamware Solutions",
+      "title": "SAP Business Analyst – Operations (SAP BA – Ops)",
+      "score": 96,
+      "location": "Chennai, Tamil Nadu, India"
     },
     {
-      "company": "Signify",
-      "title": "SAP S/4HANA PP/PPDS Functional Engineer",
-      "score": 89,
+      "company": "Tata Technologies",
+      "title": "Sap Advanced Business Application Programming Developer",
+      "score": 96,
       "location": "Bengaluru, Karnataka, India"
     },
     {
-      "company": "Zimmer Biomet",
-      "title": "Senior ABAP Development Analysts",
-      "score": 89,
-      "location": "Bengaluru, Karnataka, India"
+      "company": "Vilas Transcore Limited",
+      "title": "SAP Executive",
+      "score": 95,
+      "location": "Vadodara, Gujarat, India"
     },
     {
-      "company": "Deloitte",
-      "title": "Sap Advanced Business Application Programming Consultant",
-      "score": 88,
-      "location": "Bengaluru, Karnataka, India"
+      "company": "VOLTO Consulting",
+      "title": "SAP ABAP",
+      "score": 95,
+      "location": "Tiruchirappalli, Tamil Nadu, India"
     }
   ]
 }
