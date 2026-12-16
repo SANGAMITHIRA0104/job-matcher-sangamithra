@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-16T06:03:12.606Z",
-  "newCount": 24,
-  "windowCount": 34,
+  "date": "2026-12-16T21:19:02.174Z",
+  "newCount": 13,
+  "windowCount": 47,
   "windowHours": 48,
   "top": [
     {
-      "company": "Bristlecone",
-      "title": "Specialist - SAP",
+      "company": "PwC Acceleration Center India",
+      "title": "SAP PMO - Senior Associate",
       "score": 99,
-      "location": "Mumbai, Maharashtra, India"
+      "location": "Bengaluru East, Karnataka, India"
     },
     {
-      "company": "NTT DATA North America",
-      "title": "SAP ABAP Technical",
+      "company": "Accenture in India",
+      "title": "Application Support Engineer",
       "score": 99,
-      "location": "Bangalore Urban, Karnataka, India"
+      "location": "Mumbai Metropolitan Region"
     },
     {
-      "company": "Zimmer Biomet",
-      "title": "SAP MDG AMS Support Engineer",
-      "score": 98,
-      "location": "Bengaluru, Karnataka, India"
-    },
-    {
-      "company": "Hissyo Consultancy Private Limited",
-      "title": "SAP Co Consultant",
-      "score": 97,
-      "location": "Dindigul, Tamil Nadu, India"
-    },
-    {
-      "company": "Infosys",
-      "title": "SAP IBP/SOP Consultant",
+      "company": "IBM",
+      "title": "Package Consultant-SAP Ariba",
       "score": 96,
-      "location": "Chennai, Tamil Nadu, India"
+      "location": "Coimbatore, Tamil Nadu, India"
+    },
+    {
+      "company": "Fairfax Solution India Pvt. Ltd.",
+      "title": "SAP Business One Support Executive",
+      "score": 95,
+      "location": "Kolkata metropolitan area, West Bengal, India"
+    },
+    {
+      "company": "Commonwealth Bank",
+      "title": "Platform Engineer (SAP Functional)",
+      "score": 93,
+      "location": "Bengaluru East, Karnataka, India"
     }
   ]
 }
