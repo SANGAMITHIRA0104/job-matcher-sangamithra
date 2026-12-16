@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-15T10:14:38.672Z",
-  "newCount": 19,
-  "windowCount": 20,
+  "date": "2026-12-16T06:03:12.606Z",
+  "newCount": 24,
+  "windowCount": 34,
   "windowHours": 48,
   "top": [
     {
-      "company": "PwC Acceleration Center India",
-      "title": "SAP - ABAP - Senior Associate",
-      "score": 96,
-      "location": "Bengaluru East, Karnataka, India"
+      "company": "Bristlecone",
+      "title": "Specialist - SAP",
+      "score": 99,
+      "location": "Mumbai, Maharashtra, India"
     },
     {
-      "company": "Teamware Solutions",
-      "title": "SAP Business Analyst – Operations (SAP BA – Ops)",
-      "score": 96,
-      "location": "Chennai, Tamil Nadu, India"
+      "company": "NTT DATA North America",
+      "title": "SAP ABAP Technical",
+      "score": 99,
+      "location": "Bangalore Urban, Karnataka, India"
     },
     {
-      "company": "Tata Technologies",
-      "title": "Sap Advanced Business Application Programming Developer",
-      "score": 96,
+      "company": "Zimmer Biomet",
+      "title": "SAP MDG AMS Support Engineer",
+      "score": 98,
       "location": "Bengaluru, Karnataka, India"
     },
     {
-      "company": "Vilas Transcore Limited",
-      "title": "SAP Executive",
-      "score": 95,
-      "location": "Vadodara, Gujarat, India"
+      "company": "Hissyo Consultancy Private Limited",
+      "title": "SAP Co Consultant",
+      "score": 97,
+      "location": "Dindigul, Tamil Nadu, India"
     },
     {
-      "company": "VOLTO Consulting",
-      "title": "SAP ABAP",
-      "score": 95,
-      "location": "Tiruchirappalli, Tamil Nadu, India"
+      "company": "Infosys",
+      "title": "SAP IBP/SOP Consultant",
+      "score": 96,
+      "location": "Chennai, Tamil Nadu, India"
     }
   ]
 }
