@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-16T21:19:02.174Z",
-  "newCount": 13,
-  "windowCount": 47,
+  "date": "2026-12-17T17:59:53.096Z",
+  "newCount": 25,
+  "windowCount": 35,
   "windowHours": 48,
   "top": [
     {
-      "company": "PwC Acceleration Center India",
-      "title": "SAP PMO - Senior Associate",
-      "score": 99,
-      "location": "Bengaluru East, Karnataka, India"
+      "company": "Infosys",
+      "title": "SAP Callidus Commissions Consultant",
+      "score": 100,
+      "location": "Chennai, Tamil Nadu, India"
     },
     {
-      "company": "Accenture in India",
-      "title": "Application Support Engineer",
+      "company": "PwC India",
+      "title": "IN_Associate_SAP ABAP Hana - Testing_GCC_Advisory_Delhi",
       "score": 99,
-      "location": "Mumbai Metropolitan Region"
+      "location": "New Delhi, Delhi, India"
     },
     {
-      "company": "IBM",
-      "title": "Package Consultant-SAP Ariba",
+      "company": "CGI",
+      "title": "SAP run support analysts, level 2 and 3",
+      "score": 97,
+      "location": "Hyderabad, Telangana, India"
+    },
+    {
+      "company": "Magna International",
+      "title": "Analyst, SAP BTP",
       "score": 96,
-      "location": "Coimbatore, Tamil Nadu, India"
+      "location": "Bengaluru, Karnataka, India"
     },
     {
-      "company": "Fairfax Solution India Pvt. Ltd.",
-      "title": "SAP Business One Support Executive",
-      "score": 95,
-      "location": "Kolkata metropolitan area, West Bengal, India"
-    },
-    {
-      "company": "Commonwealth Bank",
-      "title": "Platform Engineer (SAP Functional)",
-      "score": 93,
-      "location": "Bengaluru East, Karnataka, India"
+      "company": "Capgemini",
+      "title": "Senior SAP Consultant",
+      "score": 96,
+      "location": "Bengaluru, Karnataka, India"
     }
   ]
 }
