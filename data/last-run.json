@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-17T17:59:53.096Z",
-  "newCount": 25,
-  "windowCount": 35,
+  "date": "2026-12-18T17:47:51.183Z",
+  "newCount": 18,
+  "windowCount": 39,
   "windowHours": 48,
   "top": [
     {
-      "company": "Infosys",
-      "title": "SAP Callidus Commissions Consultant",
-      "score": 100,
-      "location": "Chennai, Tamil Nadu, India"
-    },
-    {
-      "company": "PwC India",
-      "title": "IN_Associate_SAP ABAP Hana - Testing_GCC_Advisory_Delhi",
-      "score": 99,
-      "location": "New Delhi, Delhi, India"
-    },
-    {
       "company": "CGI",
-      "title": "SAP run support analysts, level 2 and 3",
+      "title": "SAP functional consultants (finance, supply chain, customer)",
       "score": 97,
       "location": "Hyderabad, Telangana, India"
     },
     {
-      "company": "Magna International",
-      "title": "Analyst, SAP BTP",
+      "company": "IBM",
+      "title": "Package Consultant-SAP Application Extensions",
       "score": 96,
-      "location": "Bengaluru, Karnataka, India"
+      "location": "Coimbatore, Tamil Nadu, India"
     },
     {
-      "company": "Capgemini",
-      "title": "Senior SAP Consultant",
+      "company": "NexSAP Solutions",
+      "title": "SAP BTP Adminstrator",
       "score": 96,
-      "location": "Bengaluru, Karnataka, India"
+      "location": "Chennai, Tamil Nadu, India"
+    },
+    {
+      "company": "Ford Motor Company",
+      "title": "SAP SD Senior Consultant",
+      "score": 91,
+      "location": "Chennai, Tamil Nadu, India"
+    },
+    {
+      "company": "EY",
+      "title": "SAP BRIM - SOM Technical-Senior",
+      "score": 91,
+      "location": "Coimbatore, Tamil Nadu, India"
     }
   ]
 }
