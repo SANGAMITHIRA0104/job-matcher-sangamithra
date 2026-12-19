@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-18T17:47:51.183Z",
-  "newCount": 18,
-  "windowCount": 39,
+  "date": "2026-12-19T17:13:54.036Z",
+  "newCount": 10,
+  "windowCount": 19,
   "windowHours": 48,
   "top": [
     {
-      "company": "CGI",
-      "title": "SAP functional consultants (finance, supply chain, customer)",
+      "company": "PwC Acceleration Center India",
+      "title": "SAP - ABAP - Associate",
       "score": 97,
-      "location": "Hyderabad, Telangana, India"
-    },
-    {
-      "company": "IBM",
-      "title": "Package Consultant-SAP Application Extensions",
-      "score": 96,
-      "location": "Coimbatore, Tamil Nadu, India"
-    },
-    {
-      "company": "NexSAP Solutions",
-      "title": "SAP BTP Adminstrator",
-      "score": 96,
       "location": "Chennai, Tamil Nadu, India"
     },
     {
-      "company": "Ford Motor Company",
-      "title": "SAP SD Senior Consultant",
-      "score": 91,
-      "location": "Chennai, Tamil Nadu, India"
+      "company": "Bosontech IT Services Private Limited",
+      "title": "SAP CO CONSULTANT",
+      "score": 97,
+      "location": "Mumbai, Maharashtra, India"
     },
     {
-      "company": "EY",
-      "title": "SAP BRIM - SOM Technical-Senior",
+      "company": "Solventum",
+      "title": "SAP Production & Subcon Analyst",
+      "score": 94,
+      "location": "Bengaluru, Karnataka, India"
+    },
+    {
+      "company": "Stefanini Group",
+      "title": "SAP GTS Consultant",
       "score": 91,
-      "location": "Coimbatore, Tamil Nadu, India"
+      "location": "Pune District, Maharashtra, India"
+    },
+    {
+      "company": "Dorman Products",
+      "title": "SAP ABAP Developer",
+      "score": 89,
+      "location": "India"
     }
   ]
 }
