@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-19T17:13:54.036Z",
-  "newCount": 10,
-  "windowCount": 19,
+  "date": "2026-12-20T17:27:43.820Z",
+  "newCount": 7,
+  "windowCount": 12,
   "windowHours": 48,
   "top": [
     {
-      "company": "PwC Acceleration Center India",
-      "title": "SAP - ABAP - Associate",
-      "score": 97,
+      "company": "Deloitte",
+      "title": "SAP FI+Tax Engine-Vertex - Senior, Tax Technology Services",
+      "score": 96,
       "location": "Chennai, Tamil Nadu, India"
     },
     {
-      "company": "Bosontech IT Services Private Limited",
-      "title": "SAP CO CONSULTANT",
-      "score": 97,
-      "location": "Mumbai, Maharashtra, India"
+      "company": "IBM",
+      "title": "Package Specialist-SAP CX",
+      "score": 96,
+      "location": "Greater Kolkata Area"
     },
     {
-      "company": "Solventum",
-      "title": "SAP Production & Subcon Analyst",
+      "company": "PwC Acceleration Center India",
+      "title": "SAP -SD - Associate",
+      "score": 95,
+      "location": "Bengaluru East, Karnataka, India"
+    },
+    {
+      "company": "Infosys",
+      "title": "SAP MM/SRM Consultant",
       "score": 94,
-      "location": "Bengaluru, Karnataka, India"
+      "location": "Chennai, Tamil Nadu, India"
     },
     {
-      "company": "Stefanini Group",
-      "title": "SAP GTS Consultant",
-      "score": 91,
-      "location": "Pune District, Maharashtra, India"
-    },
-    {
-      "company": "Dorman Products",
-      "title": "SAP ABAP Developer",
-      "score": 89,
-      "location": "India"
+      "company": "apexanalytix",
+      "title": "Application Support Analyst",
+      "score": 85,
+      "location": "Noida, Uttar Pradesh, India"
     }
   ]
 }
