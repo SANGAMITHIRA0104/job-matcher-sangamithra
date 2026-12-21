@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-20T17:27:43.820Z",
-  "newCount": 7,
-  "windowCount": 12,
+  "date": "2026-12-21T21:13:14.505Z",
+  "newCount": 20,
+  "windowCount": 25,
   "windowHours": 48,
   "top": [
     {
-      "company": "Deloitte",
-      "title": "SAP FI+Tax Engine-Vertex - Senior, Tax Technology Services",
-      "score": 96,
+      "company": "Stefanini Group",
+      "title": "SAP SD/OTC Consultant",
+      "score": 98,
+      "location": "Pune District, Maharashtra, India"
+    },
+    {
+      "company": "TekWissen India",
+      "title": "SAP S4 MM Senior Consultant",
+      "score": 97,
       "location": "Chennai, Tamil Nadu, India"
     },
     {
-      "company": "IBM",
-      "title": "Package Specialist-SAP CX",
-      "score": 96,
-      "location": "Greater Kolkata Area"
-    },
-    {
-      "company": "PwC Acceleration Center India",
-      "title": "SAP -SD - Associate",
-      "score": 95,
-      "location": "Bengaluru East, Karnataka, India"
-    },
-    {
-      "company": "Infosys",
-      "title": "SAP MM/SRM Consultant",
-      "score": 94,
+      "company": "Mindsprint",
+      "title": "SAP RE-FX / SAP CLM Consultants",
+      "score": 97,
       "location": "Chennai, Tamil Nadu, India"
     },
     {
-      "company": "apexanalytix",
-      "title": "Application Support Analyst",
-      "score": 85,
-      "location": "Noida, Uttar Pradesh, India"
+      "company": "Hissyo Consultancy Private Limited",
+      "title": "Sap Finance Control Consultant",
+      "score": 96,
+      "location": "Dindigul, Tamil Nadu, India"
+    },
+    {
+      "company": "Enterprise Minds, Inc",
+      "title": "SAP Fiori Technical Consultant",
+      "score": 96,
+      "location": "Chennai, Tamil Nadu, India"
     }
   ]
 }
