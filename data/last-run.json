@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-21T21:13:14.505Z",
+  "date": "2026-12-22T19:32:32.922Z",
   "newCount": 20,
-  "windowCount": 25,
+  "windowCount": 40,
   "windowHours": 48,
   "top": [
     {
-      "company": "Stefanini Group",
-      "title": "SAP SD/OTC Consultant",
+      "company": "ASSA ABLOY Group",
+      "title": "Senior Funcitonal Analyst, SAP FI",
       "score": 98,
-      "location": "Pune District, Maharashtra, India"
+      "location": "Chennai, Tamil Nadu, India"
     },
     {
-      "company": "TekWissen India",
-      "title": "SAP S4 MM Senior Consultant",
+      "company": "Capgemini",
+      "title": "Job Opportunity for SAP FSCM Consultant",
       "score": 97,
-      "location": "Chennai, Tamil Nadu, India"
+      "location": "Greater Bengaluru Area"
     },
     {
-      "company": "Mindsprint",
-      "title": "SAP RE-FX / SAP CLM Consultants",
-      "score": 97,
-      "location": "Chennai, Tamil Nadu, India"
-    },
-    {
-      "company": "Hissyo Consultancy Private Limited",
-      "title": "Sap Finance Control Consultant",
+      "company": "Signify",
+      "title": "SAP MDG Support Engineer",
       "score": 96,
-      "location": "Dindigul, Tamil Nadu, India"
+      "location": "Bengaluru, Karnataka, India"
     },
     {
-      "company": "Enterprise Minds, Inc",
-      "title": "SAP Fiori Technical Consultant",
+      "company": "Signify",
+      "title": "AMS Data Platforms Backend (SAP Datasphere and Snowflake)",
       "score": 96,
-      "location": "Chennai, Tamil Nadu, India"
+      "location": "Bengaluru, Karnataka, India"
+    },
+    {
+      "company": "Jade Global",
+      "title": "SAP SD Functional +SOM BRIM",
+      "score": 96,
+      "location": "Pune City, Maharashtra, India"
     }
   ]
 }
