@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-23T19:13:12.365Z",
-  "newCount": 9,
-  "windowCount": 26,
+  "date": "2026-12-24T19:04:43.798Z",
+  "newCount": 14,
+  "windowCount": 20,
   "windowHours": 48,
   "top": [
     {
       "company": "Accenture in India",
       "title": "Application Support Engineer",
       "score": 99,
-      "location": "Greater Kolkata Area"
+      "location": "Hyderabad, Telangana, India"
     },
     {
       "company": "IBM",
-      "title": "Package Consultant-SAP HANA FIN TR",
+      "title": "Package Consultant-SAP HANA CFIN",
       "score": 96,
       "location": "Coimbatore, Tamil Nadu, India"
     },
     {
-      "company": "EY",
-      "title": "TechOps-DE-CloudOpsAMS-SAP FICO Group Reporting-Senior",
-      "score": 95,
-      "location": "Pune City, Maharashtra, India"
+      "company": "Applied Business Consulting",
+      "title": "SAP QM Consultant",
+      "score": 96,
+      "location": "India"
     },
     {
-      "company": "HD Supply | Global Technology Center",
-      "title": "Senior Software Engineer - SAP BODS (Support)",
-      "score": 88,
+      "company": "Neev",
+      "title": "SAP Digital Manufacturing (DM)",
+      "score": 96,
       "location": "Chennai, Tamil Nadu, India"
     },
     {
-      "company": "Hypersoft Technologies Limited",
-      "title": "SAP CRM Technical Consultant",
-      "score": 88,
-      "location": "Bengaluru, Karnataka, India"
+      "company": "InfoVision Inc.",
+      "title": "SAP MM/EWM/LE Lead",
+      "score": 96,
+      "location": "Chennai, Tamil Nadu, India"
     }
   ]
 }
