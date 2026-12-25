@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-24T19:04:43.798Z",
-  "newCount": 14,
-  "windowCount": 20,
+  "date": "2026-12-25T18:54:41.107Z",
+  "newCount": 11,
+  "windowCount": 19,
   "windowHours": 48,
   "top": [
     {
-      "company": "Accenture in India",
-      "title": "Application Support Engineer",
-      "score": 99,
-      "location": "Hyderabad, Telangana, India"
+      "company": "OMP",
+      "title": "Technical SAP Consultant Integration",
+      "score": 96,
+      "location": "Pune Division, Maharashtra, India"
     },
     {
-      "company": "IBM",
-      "title": "Package Consultant-SAP HANA CFIN",
+      "company": "PwC India",
+      "title": "Business Application Consulting - SAP Consulting Generalist - Senior Associate - CS - T",
       "score": 96,
-      "location": "Coimbatore, Tamil Nadu, India"
+      "location": "Bengaluru, Karnataka, India"
     },
     {
-      "company": "Applied Business Consulting",
-      "title": "SAP QM Consultant",
-      "score": 96,
-      "location": "India"
-    },
-    {
-      "company": "Neev",
-      "title": "SAP Digital Manufacturing (DM)",
-      "score": 96,
+      "company": "ROCKWOOL Group",
+      "title": "SAP Basis consultant",
+      "score": 91,
       "location": "Chennai, Tamil Nadu, India"
     },
     {
-      "company": "InfoVision Inc.",
-      "title": "SAP MM/EWM/LE Lead",
-      "score": 96,
-      "location": "Chennai, Tamil Nadu, India"
+      "company": "QAD",
+      "title": "Sr. Support Engineer, ERP",
+      "score": 91,
+      "location": "Pune Division, Maharashtra, India"
+    },
+    {
+      "company": "Capgemini",
+      "title": "SAP BRIM SOM/CI Functional Consultant",
+      "score": 91,
+      "location": "Bengaluru, Karnataka, India"
     }
   ]
 }
