@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-25T18:54:41.107Z",
-  "newCount": 11,
-  "windowCount": 19,
+  "date": "2026-12-26T17:47:21.157Z",
+  "newCount": 15,
+  "windowCount": 23,
   "windowHours": 48,
   "top": [
     {
-      "company": "OMP",
-      "title": "Technical SAP Consultant Integration",
-      "score": 96,
-      "location": "Pune Division, Maharashtra, India"
+      "company": "Infosys",
+      "title": "SAP BASIS Consultant",
+      "score": 100,
+      "location": "Hyderabad, Telangana, India"
     },
     {
-      "company": "PwC India",
-      "title": "Business Application Consulting - SAP Consulting Generalist - Senior Associate - CS - T",
+      "company": "Infosys",
+      "title": "SAP MDG Consultant",
+      "score": 100,
+      "location": "Bengaluru East, Karnataka, India"
+    },
+    {
+      "company": "Globant",
+      "title": "Senior SAP ABAP BPC Analyst",
+      "score": 96,
+      "location": "Karnataka, India"
+    },
+    {
+      "company": "IBM",
+      "title": "Package Consultant-SAP NextGen Manufacturing",
       "score": 96,
       "location": "Bengaluru, Karnataka, India"
     },
     {
-      "company": "ROCKWOOL Group",
-      "title": "SAP Basis consultant",
-      "score": 91,
+      "company": "Infosys",
+      "title": "SAP MM/SRM Consultant",
+      "score": 94,
       "location": "Chennai, Tamil Nadu, India"
-    },
-    {
-      "company": "QAD",
-      "title": "Sr. Support Engineer, ERP",
-      "score": 91,
-      "location": "Pune Division, Maharashtra, India"
-    },
-    {
-      "company": "Capgemini",
-      "title": "SAP BRIM SOM/CI Functional Consultant",
-      "score": 91,
-      "location": "Bengaluru, Karnataka, India"
     }
   ]
 }
