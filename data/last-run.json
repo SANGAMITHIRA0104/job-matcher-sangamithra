@@ -1,37 +1,37 @@
 {
-  "date": "2026-12-26T17:47:21.157Z",
-  "newCount": 15,
-  "windowCount": 23,
+  "date": "2026-12-27T18:10:53.941Z",
+  "newCount": 5,
+  "windowCount": 17,
   "windowHours": 48,
   "top": [
     {
-      "company": "Infosys",
-      "title": "SAP BASIS Consultant",
-      "score": 100,
-      "location": "Hyderabad, Telangana, India"
+      "company": "SEGULA Technologies",
+      "title": "SAP EWM Consultant",
+      "score": 96,
+      "location": "Chennai, Tamil Nadu, India"
+    },
+    {
+      "company": "Deloitte",
+      "title": "SAP RAR-Consultant",
+      "score": 85,
+      "location": "Chennai, Tamil Nadu, India"
+    },
+    {
+      "company": "ROCKWOOL Group",
+      "title": "SAP Support Quality Consultant",
+      "score": 82,
+      "location": "Chennai, Tamil Nadu, India"
     },
     {
       "company": "Infosys",
-      "title": "SAP MDG Consultant",
-      "score": 100,
+      "title": "SAP PLM Consultant",
+      "score": 81,
       "location": "Bengaluru East, Karnataka, India"
     },
     {
-      "company": "Globant",
-      "title": "Senior SAP ABAP BPC Analyst",
-      "score": 96,
-      "location": "Karnataka, India"
-    },
-    {
-      "company": "IBM",
-      "title": "Package Consultant-SAP NextGen Manufacturing",
-      "score": 96,
-      "location": "Bengaluru, Karnataka, India"
-    },
-    {
-      "company": "Infosys",
-      "title": "SAP MM/SRM Consultant",
-      "score": 94,
+      "company": "Talentgigs",
+      "title": "SAP Business Analyst",
+      "score": 59,
       "location": "Chennai, Tamil Nadu, India"
     }
   ]
