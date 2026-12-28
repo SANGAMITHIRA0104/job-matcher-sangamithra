@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-27T18:10:53.941Z",
-  "newCount": 5,
-  "windowCount": 17,
+  "date": "2026-12-28T22:50:51.014Z",
+  "newCount": 11,
+  "windowCount": 14,
   "windowHours": 48,
   "top": [
     {
-      "company": "SEGULA Technologies",
-      "title": "SAP EWM Consultant",
+      "company": "Runmap Infotech Private Ltd.",
+      "title": "Sap Advanced Business Application Programming Consultant",
+      "score": 100,
+      "location": "Bengaluru, Karnataka, India"
+    },
+    {
+      "company": "Accenture in India",
+      "title": "Application Support Engineer",
+      "score": 99,
+      "location": "Bengaluru, Karnataka, India"
+    },
+    {
+      "company": "Romsons Group",
+      "title": "SAP FICO Support Consultant",
+      "score": 97,
+      "location": "Delhi, India"
+    },
+    {
+      "company": "Hissyo Consultancy Private Limited",
+      "title": "Sap Finance Control Consultant",
       "score": 96,
-      "location": "Chennai, Tamil Nadu, India"
+      "location": "Dindigul, Tamil Nadu, India"
     },
     {
-      "company": "Deloitte",
-      "title": "SAP RAR-Consultant",
-      "score": 85,
-      "location": "Chennai, Tamil Nadu, India"
-    },
-    {
-      "company": "ROCKWOOL Group",
-      "title": "SAP Support Quality Consultant",
-      "score": 82,
-      "location": "Chennai, Tamil Nadu, India"
-    },
-    {
-      "company": "Infosys",
-      "title": "SAP PLM Consultant",
-      "score": 81,
+      "company": "PwC Acceleration Center India",
+      "title": "ABAP - Senior Associate",
+      "score": 96,
       "location": "Bengaluru East, Karnataka, India"
-    },
-    {
-      "company": "Talentgigs",
-      "title": "SAP Business Analyst",
-      "score": 59,
-      "location": "Chennai, Tamil Nadu, India"
     }
   ]
 }
