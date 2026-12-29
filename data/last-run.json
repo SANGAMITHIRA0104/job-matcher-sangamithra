@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-28T22:50:51.014Z",
-  "newCount": 11,
-  "windowCount": 14,
+  "date": "2026-12-29T20:16:54.311Z",
+  "newCount": 7,
+  "windowCount": 17,
   "windowHours": 48,
   "top": [
     {
-      "company": "Runmap Infotech Private Ltd.",
-      "title": "Sap Advanced Business Application Programming Consultant",
+      "company": "BayernTech Private Limited",
+      "title": "SAP ABAP Consultant (2-4 Years Experience, Full Time, Fully Remote)",
       "score": 100,
+      "location": "India"
+    },
+    {
+      "company": "UST",
+      "title": "Lead I - Enterprise Solutions - SAP RAR & FI/CO",
+      "score": 98,
       "location": "Bengaluru, Karnataka, India"
     },
     {
-      "company": "Accenture in India",
-      "title": "Application Support Engineer",
-      "score": 99,
-      "location": "Bengaluru, Karnataka, India"
-    },
-    {
-      "company": "Romsons Group",
-      "title": "SAP FICO Support Consultant",
+      "company": "Hexaware Technologies",
+      "title": "SAP Employee Central payroll",
       "score": 97,
-      "location": "Delhi, India"
+      "location": "Mumbai, Maharashtra, India"
     },
     {
-      "company": "Hissyo Consultancy Private Limited",
-      "title": "Sap Finance Control Consultant",
+      "company": "Teamware Solutions",
+      "title": "SAP Business Analyst – Operations (SAP BA – Ops)",
       "score": 96,
-      "location": "Dindigul, Tamil Nadu, India"
+      "location": "Chennai, Tamil Nadu, India"
     },
     {
-      "company": "PwC Acceleration Center India",
-      "title": "ABAP - Senior Associate",
+      "company": "ZettaMine Labs Pvt. Ltd.",
+      "title": "[CC7HRJZL] SAP IBP S&OP Consultant",
       "score": 96,
-      "location": "Bengaluru East, Karnataka, India"
+      "location": "Chennai, Tamil Nadu, India"
     }
   ]
 }
