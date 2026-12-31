@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-30T23:34:02.613Z",
-  "newCount": 11,
-  "windowCount": 17,
+  "date": "2026-12-31T20:03:31.078Z",
+  "newCount": 5,
+  "windowCount": 13,
   "windowHours": 48,
   "top": [
     {
-      "company": "Infosys",
-      "title": "SAP Callidus Commissions Consultant",
-      "score": 100,
+      "company": "EY",
+      "title": "SAP PS EPPM-Senior",
+      "score": 93,
+      "location": "Coimbatore, Tamil Nadu, India"
+    },
+    {
+      "company": "Fives Intralogistics",
+      "title": "SAP CO Consultant",
+      "score": 88,
       "location": "Chennai, Tamil Nadu, India"
     },
     {
-      "company": "Infosys",
-      "title": "SAP C4C Consultant",
-      "score": 100,
-      "location": "Bengaluru East, Karnataka, India"
-    },
-    {
-      "company": "Infosys",
-      "title": "SAP IBP/SOP Consultant",
-      "score": 96,
+      "company": "EY",
+      "title": "SAP PS-Senior",
+      "score": 88,
       "location": "Chennai, Tamil Nadu, India"
     },
     {
-      "company": "Culturelligence",
-      "title": "SAP ABAP Consultant (SD/FI Domain)",
-      "score": 96,
-      "location": "India"
+      "company": "Dow",
+      "title": "SAP BW Developer",
+      "score": 87,
+      "location": "Chennai, Tamil Nadu, India"
     },
     {
-      "company": "Infosys",
-      "title": "SAP PPDS Consultant",
-      "score": 96,
-      "location": "Bengaluru East, Karnataka, India"
+      "company": "Talentgigs",
+      "title": "SAP Business Analyst",
+      "score": 59,
+      "location": "Chennai, Tamil Nadu, India"
     }
   ]
 }
