@@ -1,38 +1,38 @@
 {
-  "date": "2026-12-31T20:03:31.078Z",
-  "newCount": 5,
-  "windowCount": 13,
+  "date": "2027-01-01T20:14:38.000Z",
+  "newCount": 6,
+  "windowCount": 10,
   "windowHours": 48,
   "top": [
     {
-      "company": "EY",
-      "title": "SAP PS EPPM-Senior",
-      "score": 93,
-      "location": "Coimbatore, Tamil Nadu, India"
+      "company": "PwC Acceleration Center India",
+      "title": "SAP BASIS -Senior Associate",
+      "score": 99,
+      "location": "Chennai, Tamil Nadu, India"
     },
     {
       "company": "Fives Intralogistics",
-      "title": "SAP CO Consultant",
-      "score": 88,
+      "title": "SAP Security & GRC Consultant",
+      "score": 96,
       "location": "Chennai, Tamil Nadu, India"
     },
     {
-      "company": "EY",
-      "title": "SAP PS-Senior",
-      "score": 88,
-      "location": "Chennai, Tamil Nadu, India"
+      "company": "Signify",
+      "title": "SAP Integration Technical Engineer",
+      "score": 94,
+      "location": "Bengaluru, Karnataka, India"
     },
     {
-      "company": "Dow",
-      "title": "SAP BW Developer",
-      "score": 87,
-      "location": "Chennai, Tamil Nadu, India"
+      "company": "msg global solutions",
+      "title": "SAP ABAP Consultant",
+      "score": 86,
+      "location": "Tirupati, Andhra Pradesh, India"
     },
     {
-      "company": "Talentgigs",
-      "title": "SAP Business Analyst",
-      "score": 59,
-      "location": "Chennai, Tamil Nadu, India"
+      "company": "IBM",
+      "title": "Application Developer-SAP ABAP HANA",
+      "score": 77,
+      "location": "Bengaluru, Karnataka, India"
     }
   ]
 }
