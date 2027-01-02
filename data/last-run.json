@@ -1,38 +1,38 @@
 {
-  "date": "2027-01-01T20:14:38.000Z",
-  "newCount": 6,
+  "date": "2027-01-02T18:38:47.624Z",
+  "newCount": 8,
   "windowCount": 10,
   "windowHours": 48,
   "top": [
     {
-      "company": "PwC Acceleration Center India",
-      "title": "SAP BASIS -Senior Associate",
-      "score": 99,
-      "location": "Chennai, Tamil Nadu, India"
-    },
-    {
-      "company": "Fives Intralogistics",
-      "title": "SAP Security & GRC Consultant",
+      "company": "BB Infotech solutions Pvt. Ltd.",
+      "title": "SAP HANA Master Data Governance (MDG)",
       "score": 96,
       "location": "Chennai, Tamil Nadu, India"
     },
     {
-      "company": "Signify",
-      "title": "SAP Integration Technical Engineer",
-      "score": 94,
+      "company": "PwC Acceleration Center India",
+      "title": "SAP -SD",
+      "score": 93,
+      "location": "Bengaluru East, Karnataka, India"
+    },
+    {
+      "company": "Deloitte",
+      "title": "Tax Consultant II -Global Trade Service + ABAP - Hyderabad, Gurugram, Chennai, Bangalore, Kolkata",
+      "score": 91,
       "location": "Bengaluru, Karnataka, India"
     },
     {
-      "company": "msg global solutions",
-      "title": "SAP ABAP Consultant",
-      "score": 86,
-      "location": "Tirupati, Andhra Pradesh, India"
+      "company": "Deloitte",
+      "title": "SAP Central Finance-Sr Consultant",
+      "score": 91,
+      "location": "Chennai, Tamil Nadu, India"
     },
     {
       "company": "IBM",
-      "title": "Application Developer-SAP ABAP HANA",
-      "score": 77,
-      "location": "Bengaluru, Karnataka, India"
+      "title": "Package Specialist-SAP HANA Basis",
+      "score": 90,
+      "location": "Greater Kolkata Area"
     }
   ]
 }
